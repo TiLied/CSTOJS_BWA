@@ -20,6 +20,8 @@ public class CSTOJSModel
 	public bool NormalizeWhitespace { get; set; } = false;
 	public bool MakePropertiesEnumerable { get; set; } = false;
 
+	public bool ProcessNameOfExpression { get; set; } = true;
+	
 	public int EnableModules { get; set; } = 1;
 
 	public string CustomCSNamesToJS { get; set; } = string.Empty;

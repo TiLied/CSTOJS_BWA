@@ -11,7 +11,7 @@
 <h1>CSharpToJavaScript Online!</h1>
 <h3>Note: Due to Blazor WebAssembly, not all references are loaded, this may result in a different outcome compared to the NuGet package.</h3>
 
-<a href="https://tilied.github.io/CSTOJS_Pages/"><button type="button">Back to documentation</button></a>
+<a href="https://tilied.github.io/CSTOJS_Pages/"><button type="button">Back to the website.</button></a>
 <EditForm Model="@_EditContext" OnValidSubmit="@Submit">
 	<DataAnnotationsValidator />
 	<ValidationSummary />
@@ -27,7 +27,9 @@
 		<label>Keep Brace On The Same Line: <InputCheckbox @bind-Value="@Model.KeepBraceOnTheSameLine"></InputCheckbox></label>
 		<label>Normalize Whitespace: <InputCheckbox @bind-Value="@Model.NormalizeWhitespace"></InputCheckbox> </label>
 		<label>Make Properties Enumerable: <InputCheckbox @bind-Value="@Model.MakePropertiesEnumerable"></InputCheckbox></label>
-			
+		
+		<label>Process nameof expression: <InputCheckbox @bind-Value="@Model.ProcessNameOfExpression"></InputCheckbox></label>
+		
 		<label>Enable Modules: <InputNumber TValue="int" min="0" max="255" @bind-Value="@Model.EnableModules"></InputNumber> </label>
 		
 		<label>Custom CS names to JS: <InputText title="Example:Console-console,WriteLine-log" @bind-Value="@Model.CustomCSNamesToJS"></InputText> </label>
@@ -163,6 +165,8 @@
 			KeepBraceOnTheSameLine = Model.KeepBraceOnTheSameLine,
 			NormalizeWhitespace = Model.NormalizeWhitespace,
 			MakePropertiesEnumerable = Model.MakePropertiesEnumerable,
+			
+			ProcessNameOfExpression = Model.ProcessNameOfExpression,
 			
 			CustomCSNamesToJS = _cstojsList,
 

@@ -66,7 +66,7 @@ h1:focus {
 form {
 	display: grid;
 	grid-template-columns: 50% 49%;
-	grid-template-rows: 200px 250px;
+	grid-template-rows: 250px 250px;
 	text-align: center;
 	grid-gap: 10px;
 }
