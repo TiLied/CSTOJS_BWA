@@ -20,7 +20,7 @@
 	
 		<label>Debug: <InputCheckbox @bind-Value="@Model.Debug"></InputCheckbox> </label>
 		
-		<label>Disable Console Output: <InputCheckbox @bind-Value="@Model.DisableConsoleOutput"></InputCheckbox></label>
+		<label>Disable Console Output: <InputCheckbox @bind-Value="@Model.BWA_DisableConsoleOutput"></InputCheckbox></label>
 		<label>Disable Diagnostics: <InputCheckbox @bind-Value="@Model.DisableDiagnostics"></InputCheckbox></label>
 		
 		<label>Use Var Over Let: <InputCheckbox @bind-Value="@Model.UseVarOverLet"></InputCheckbox> </label>
@@ -28,13 +28,13 @@
 		<label>Normalize Whitespace: <InputCheckbox @bind-Value="@Model.NormalizeWhitespace"></InputCheckbox> </label>
 		<label>Make Properties Enumerable: <InputCheckbox @bind-Value="@Model.MakePropertiesEnumerable"></InputCheckbox></label>
 		
-		<label>Process nameof expression: <InputCheckbox @bind-Value="@Model.ProcessNameOfExpression"></InputCheckbox></label>
+		<label>Disable nameof processing: <InputCheckbox @bind-Value="@Model.DisableNameOfProcessing"></InputCheckbox></label>
 		
-		<label>Enable Modules: <InputNumber TValue="int" min="0" max="255" @bind-Value="@Model.EnableModules"></InputNumber> </label>
+		<label>Enable Modules: <InputNumber TValue="int" min="0" max="255" @bind-Value="@Model.BWA_EnableModules"></InputNumber> </label>
 		
-		<label>Custom CS names to JS: <InputText title="Example:Console-console,WriteLine-log" @bind-Value="@Model.CustomCSNamesToJS"></InputText> </label>
-		<label>Add string at the top: <InputText @bind-Value="@Model.AddSBAtTheTop"></InputText> </label>
-		<label>Add string at the bottom: <InputText @bind-Value="@Model.AddSBAtTheBottom"></InputText> </label>
+		<label>Custom CS names to JS: <InputText title="Example:Console-console,WriteLine-log" @bind-Value="@Model.BWA_CustomCSNamesToJS"></InputText> </label>
+		<label>Add string at the top: <InputText @bind-Value="@Model.BWA_AddSBAtTheTop"></InputText> </label>
+		<label>Add string at the bottom: <InputText @bind-Value="@Model.BWA_AddSBAtTheBottom"></InputText> </label>
 	</div>
 	<div class="CSInput">
 		<label>
@@ -113,27 +113,27 @@
 
 	private void Submit()
 	{
-		Model.CustomCSNamesToJS = Model.CustomCSNamesToJS.Replace(" ", "").Trim();
+		Model.BWA_CustomCSNamesToJS = Model.BWA_CustomCSNamesToJS.Replace(" ", "").Trim();
 
 		StringBuilder stringBuilderTop = new();
-		if (Model.AddSBAtTheTop != string.Empty)
+		if (Model.BWA_AddSBAtTheTop != string.Empty)
 		{
-			stringBuilderTop.AppendLine(Model.AddSBAtTheTop);
+			stringBuilderTop.AppendLine(Model.BWA_AddSBAtTheTop);
 		}
 		StringBuilder stringBuilderBottom = new();
-		if (Model.AddSBAtTheBottom != string.Empty)
+		if (Model.BWA_AddSBAtTheBottom != string.Empty)
 		{
-			stringBuilderBottom.AppendLine(Model.AddSBAtTheBottom);
+			stringBuilderBottom.AppendLine(Model.BWA_AddSBAtTheBottom);
 		}
 
 		Dictionary<string, string> _cstojsList = new();
 
-		if (Model.CustomCSNamesToJS != string.Empty)
+		if (Model.BWA_CustomCSNamesToJS != string.Empty)
 		{
 			List<string> _localTuples = new();
-			if (Model.CustomCSNamesToJS.Contains(","))
+			if (Model.BWA_CustomCSNamesToJS.Contains(","))
 			{
-				_localTuples = Model.CustomCSNamesToJS.Split(",").ToList();
+				_localTuples = Model.BWA_CustomCSNamesToJS.Split(",").ToList();
 
 				for (int i = 0; i < _localTuples.Count; i++)
 				{
@@ -143,30 +143,30 @@
 			}
 			else 
 			{
-				if (Model.CustomCSNamesToJS.Contains("-")) 
+				if (Model.BWA_CustomCSNamesToJS.Contains("-")) 
 				{
-					string[] _local = Model.CustomCSNamesToJS.Split("-");
+					string[] _local = Model.BWA_CustomCSNamesToJS.Split("-");
 					_cstojsList.Add(_local[0], _local[1]);
 				}
 			}
 		}
 
-		Log.DisableConsoleOutput = Model.DisableConsoleOutput;
+		Log.DisableConsoleOutput = Model.BWA_DisableConsoleOutput;
 
 		CSTOJSOptions options = new()
 		{ 
 			Debug = Model.Debug,
-			//TranslateFile
+			//DisableTranslation
 			//CustomPathToDLLs
 			
 			DisableDiagnostics = Model.DisableDiagnostics,
-			EnableModules = (byte)Model.EnableModules,
 			UseVarOverLet = Model.UseVarOverLet,
 			KeepBraceOnTheSameLine = Model.KeepBraceOnTheSameLine,
 			NormalizeWhitespace = Model.NormalizeWhitespace,
 			MakePropertiesEnumerable = Model.MakePropertiesEnumerable,
+			DisableNameOfProcessing = Model.DisableNameOfProcessing,
 			
-			ProcessNameOfExpression = Model.ProcessNameOfExpression,
+			EnableModules = (byte)Model.BWA_EnableModules,
 			
 			CustomCSNamesToJS = _cstojsList,
 
@@ -184,5 +184,14 @@
 		Log.InfoLine("Done!");
 		
 		Model.JSString = file.TranslatedStr;
+		
+		if(options.Debug)
+		{
+			for (int j = 0; j < file.DebugStrings.Length; j++)
+			{
+				Model.JSString += "\n--- --- --- --- --- ---\n";
+				Model.JSString += file.DebugStrings[j];
+			}
+		}
 	}
 }
