@@ -10,9 +10,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CSharpToJavaScript" Version="0.2.6" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
+    <PackageReference Include="CSharpToJavaScript" Version="0.2.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
   </ItemGroup>
+  
+  <!--For testing
+  <ItemGroup>
+    <ProjectReference Include="../../CSharpToJavaScript/CSharpToJavaScript.csproj" />
+  </ItemGroup>-->
 
 </Project>
